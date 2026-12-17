@@ -1,0 +1,110 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: AutoWebhook 2.0.0\\n"
+"POT-Creation-Date: 2026-05-26 00:00+0000\\n"
+"PO-Revision-Date: 2026-05-26 00:00+0000\\n"
+"Last-Translator: Lucas Buchwald\\n"
+"Language-Team: German\\n"
+"Language: de\\n"
+"MIME-Version: 1.0\\n"
+"Content-Type: text/plain; charset=UTF-8\\n"
+"Content-Transfer-Encoding: 8bit\\n"
+
+msgid "Default Webhook URL"
+msgstr "Standard-Webhook-URL"
+
+msgid "The URL that will receive the POST request when a survey is completed."
+msgstr "Die URL, die die POST-Anfrage erhalt, wenn eine Umfrage abgeschlossen wird."
+
+msgid "HTTP Method"
+msgstr "HTTP-Methode"
+
+msgid "HTTP method used when calling the webhook."
+msgstr "HTTP-Methode, die beim Aufruf des Webhooks verwendet wird."
+
+msgid "API Key"
+msgstr "API-Schlussel"
+
+msgid "Optional. If set, each request includes the x-limesurvey-header-auth header with this value."
+msgstr "Optional. Wenn gesetzt, enthalt jede Anfrage den Header x-limesurvey-header-auth mit diesem Wert."
+
+msgid "Include response data"
+msgstr "Antwortdaten einbeziehen"
+
+msgid "Enabled"
+msgstr "Aktiviert"
+
+msgid "Disabled"
+msgstr "Deaktiviert"
+
+msgid "When enabled, the full response answers are included in the webhook payload."
+msgstr "Wenn aktiviert, werden die vollstandigen Antwortdaten in die Webhook-Nutzlast aufgenommen."
+
+msgid "Include assessment score"
+msgstr "Bewertungspunktzahl einbeziehen"
+
+msgid "When enabled, the assessment score (if available) is included in the webhook payload."
+msgstr "Wenn aktiviert, wird die Bewertungspunktzahl (falls verfugbar) in die Webhook-Nutzlast aufgenommen."
+
+msgid "Request timeout (seconds)"
+msgstr "Anfrage-Timeout (Sekunden)"
+
+msgid "Maximum number of seconds to wait for the webhook endpoint to respond."
+msgstr "Maximale Anzahl an Sekunden, die auf eine Antwort des Webhook-Endpunkts gewartet wird."
+
+msgid "Log level"
+msgstr "Log-Level"
+
+msgid "Errors only"
+msgstr "Nur Fehler"
+
+msgid "Warnings and errors"
+msgstr "Warnungen und Fehler"
+
+msgid "Verbose (trace, warnings, errors)"
+msgstr "Ausfuhrlich (Trace, Warnungen, Fehler)"
+
+msgid "Controls which plugin log messages are written to plugin.log."
+msgstr "Steuert, welche Plugin-Logmeldungen in plugin.log geschrieben werden."
+
+msgid "Enable webhook for this survey"
+msgstr "Webhook fur diese Umfrage aktivieren"
+
+msgid "When disabled, no webhook is fired for this survey even if a global URL is set."
+msgstr "Wenn deaktiviert, wird fur diese Umfrage kein Webhook ausgelost, auch wenn eine globale URL gesetzt ist."
+
+msgid "Webhook URL (overrides global)"
+msgstr "Webhook-URL (uberschreibt global)"
+
+msgid "Leave empty to use the global webhook URL."
+msgstr "Leer lassen, um die globale Webhook-URL zu verwenden."
+
+msgid "HTTP Method (overrides global)"
+msgstr "HTTP-Methode (uberschreibt global)"
+
+msgid "Use global setting"
+msgstr "Globale Einstellung verwenden"
+
+msgid "Override the global HTTP method for this survey."
+msgstr "Die globale HTTP-Methode fur diese Umfrage uberschreiben."
+
+msgid "API Key (overrides global)"
+msgstr "API-Schlussel (uberschreibt global)"
+
+msgid "Leave empty to use the global API key. If set, each request includes header x-limesurvey-header-auth with this value."
+msgstr "Leer lassen, um den globalen API-Schlussel zu verwenden. Wenn gesetzt, enthalt jede Anfrage den Header x-limesurvey-header-auth mit diesem Wert."
+
+msgid "Include response data (overrides global)"
+msgstr "Antwortdaten einbeziehen (uberschreibt global)"
+
+msgid "Include assessment score (overrides global)"
+msgstr "Bewertungspunktzahl einbeziehen (uberschreibt global)"
+
+msgid "When enabled, the assessment score is included in the webhook payload."
+msgstr "Wenn aktiviert, wird die Bewertungspunktzahl in die Webhook-Nutzlast aufgenommen."
+
+msgid "Request timeout in seconds (overrides global)"
+msgstr "Anfrage-Timeout in Sekunden (uberschreibt global)"
+
+msgid "Leave empty to use the global timeout. Maximum number of seconds to wait for the webhook endpoint to respond."
+msgstr "Leer lassen, um das globale Timeout zu verwenden. Maximale Anzahl an Sekunden, die auf eine Antwort des Webhook-Endpunkts gewartet wird."

@@ -1,0 +1,50 @@
+name: Release Please
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: |
+          php -n -l AutoWebhook.php
+          php -n tests/compatibility.php 6 | grep '^OK PHP '
+          php -n tests/compatibility.php 7 | grep '^OK PHP '
+        shell: bash
+  release:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5
+        id: release
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        if: steps.release.outputs.release_created == 'true'
+        with:
+          ref: ${{ steps.release.outputs.tag_name }}
+          persist-credentials: false
+      - name: Attach installable plugin
+        if: steps.release.outputs.release_created == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.tag_name }}
+        run: |
+          test "$TAG" = "v$(cat version.txt)"
+          asset="AutoWebhook-${TAG#v}.zip"
+          git archive --format=zip --prefix=AutoWebhook/ -o "$asset" HEAD -- AutoWebhook.php config.xml LICENSE README.md locale/de/de.po locale/en/en.po
+          unzip -t "$asset"
+          gh release upload "$TAG" "$asset"

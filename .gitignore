@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+*.log
+*.zip
+*.sql
+*.sql.gz
+/vendor/
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db

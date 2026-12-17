@@ -1,0 +1,24 @@
+{
+    "packages": {
+        ".": {
+            "version-file": "version.txt",
+            "changelog-path": "CHANGELOG.md",
+            "release-type": "simple",
+            "include-v-in-tag": true,
+            "include-component-in-tag": false,
+            "extra-files": [
+                {
+                    "type": "xml",
+                    "path": "config.xml",
+                    "xpath": "/config/metadata/version"
+                },
+                {
+                    "type": "xml",
+                    "path": "config.xml",
+                    "xpath": "/config/metadata/lastUpdate"
+                }
+            ]
+        }
+    },
+    "separate-pull-requests": true
+}

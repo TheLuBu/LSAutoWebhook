@@ -1,0 +1,17 @@
+# <type>(<scope>): <short summary>
+#
+# Types: feat | fix | docs | style | refactor | perf | test | build | ci | chore | revert
+# Scope: optional, e.g. auth, api, plugin, locale, workflow
+#
+# Body (optional): explain WHAT and WHY (not HOW), wrap at 72 chars
+#
+# Footer (optional):
+#   BREAKING CHANGE: <description>
+#   Closes #<issue>
+#   Refs #<issue>
+#
+# Examples:
+#   feat(plugin): add HMAC-SHA256 signature verification
+#   fix(auth): prevent API key from being logged
+#   ci(release): add Release Please workflow
+#   docs: update README with installation steps

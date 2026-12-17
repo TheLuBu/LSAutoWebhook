@@ -1,0 +1,110 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: AutoWebhook 2.0.0\\n"
+"POT-Creation-Date: 2026-05-26 00:00+0000\\n"
+"PO-Revision-Date: 2026-05-26 00:00+0000\\n"
+"Last-Translator: Lucas Buchwald\\n"
+"Language-Team: English\\n"
+"Language: en\\n"
+"MIME-Version: 1.0\\n"
+"Content-Type: text/plain; charset=UTF-8\\n"
+"Content-Transfer-Encoding: 8bit\\n"
+
+msgid "Default Webhook URL"
+msgstr "Default Webhook URL"
+
+msgid "The URL that will receive the POST request when a survey is completed."
+msgstr "The URL that will receive the POST request when a survey is completed."
+
+msgid "HTTP Method"
+msgstr "HTTP Method"
+
+msgid "HTTP method used when calling the webhook."
+msgstr "HTTP method used when calling the webhook."
+
+msgid "API Key"
+msgstr "API Key"
+
+msgid "Optional. If set, each request includes the x-limesurvey-header-auth header with this value."
+msgstr "Optional. If set, each request includes the x-limesurvey-header-auth header with this value."
+
+msgid "Include response data"
+msgstr "Include response data"
+
+msgid "Enabled"
+msgstr "Enabled"
+
+msgid "Disabled"
+msgstr "Disabled"
+
+msgid "When enabled, the full response answers are included in the webhook payload."
+msgstr "When enabled, the full response answers are included in the webhook payload."
+
+msgid "Include assessment score"
+msgstr "Include assessment score"
+
+msgid "When enabled, the assessment score (if available) is included in the webhook payload."
+msgstr "When enabled, the assessment score (if available) is included in the webhook payload."
+
+msgid "Request timeout (seconds)"
+msgstr "Request timeout (seconds)"
+
+msgid "Maximum number of seconds to wait for the webhook endpoint to respond."
+msgstr "Maximum number of seconds to wait for the webhook endpoint to respond."
+
+msgid "Log level"
+msgstr "Log level"
+
+msgid "Errors only"
+msgstr "Errors only"
+
+msgid "Warnings and errors"
+msgstr "Warnings and errors"
+
+msgid "Verbose (trace, warnings, errors)"
+msgstr "Verbose (trace, warnings, errors)"
+
+msgid "Controls which plugin log messages are written to plugin.log."
+msgstr "Controls which plugin log messages are written to plugin.log."
+
+msgid "Enable webhook for this survey"
+msgstr "Enable webhook for this survey"
+
+msgid "When disabled, no webhook is fired for this survey even if a global URL is set."
+msgstr "When disabled, no webhook is fired for this survey even if a global URL is set."
+
+msgid "Webhook URL (overrides global)"
+msgstr "Webhook URL (overrides global)"
+
+msgid "Leave empty to use the global webhook URL."
+msgstr "Leave empty to use the global webhook URL."
+
+msgid "HTTP Method (overrides global)"
+msgstr "HTTP Method (overrides global)"
+
+msgid "Use global setting"
+msgstr "Use global setting"
+
+msgid "Override the global HTTP method for this survey."
+msgstr "Override the global HTTP method for this survey."
+
+msgid "API Key (overrides global)"
+msgstr "API Key (overrides global)"
+
+msgid "Leave empty to use the global API key. If set, each request includes header x-limesurvey-header-auth with this value."
+msgstr "Leave empty to use the global API key. If set, each request includes header x-limesurvey-header-auth with this value."
+
+msgid "Include response data (overrides global)"
+msgstr "Include response data (overrides global)"
+
+msgid "Include assessment score (overrides global)"
+msgstr "Include assessment score (overrides global)"
+
+msgid "When enabled, the assessment score is included in the webhook payload."
+msgstr "When enabled, the assessment score is included in the webhook payload."
+
+msgid "Request timeout in seconds (overrides global)"
+msgstr "Request timeout in seconds (overrides global)"
+
+msgid "Leave empty to use the global timeout. Maximum number of seconds to wait for the webhook endpoint to respond."
+msgstr "Leave empty to use the global timeout. Maximum number of seconds to wait for the webhook endpoint to respond."
