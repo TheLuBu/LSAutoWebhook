@@ -59,6 +59,13 @@ namespace {
 
     class Survey {
         public $sid = 123456, $language = 'de', $anonymized = 'N', $assessments = 'Y';
+        public $groupAssessments = 'N', $groupAnonymous = 'N';
+        public function getIsAssessments() {
+            return ($this->assessments === 'I' ? $this->groupAssessments : $this->assessments) === 'Y';
+        }
+        public function getIsAnonymized() {
+            return ($this->anonymized === 'I' ? $this->groupAnonymous : $this->anonymized) === 'Y';
+        }
         public static function model() { return $GLOBALS['survey']; }
         public function findByPk($id) { return $this; }
     }
@@ -74,12 +81,12 @@ namespace {
     }
     class QuestionAttribute {
         public static function model() { return new self(); }
-        public function getQuestionAttributes($id) { return ['assessment_value' => 3]; }
+        public function getQuestionAttributes($id) { return ['assessment_value' => $id === 8 ? 1 : 3]; }
     }
     class Answer {
         public static function model() { return new self(); }
         public function findByAttributes($query) {
-            $scores = [1 => ['A' => 2], 4 => ['B' => -1, 'A' => 1]];
+            $scores = [7 => ['A001' => 10], 1 => ['A' => 2], 4 => ['B' => -1, 'A' => 1]];
             $score = $scores[$query['qid']][$query['code']] ?? null;
             return $score === null ? null : (object) ['assessment_value' => $score];
         }
@@ -160,6 +167,20 @@ namespace {
     check(in_array('x-limesurvey-header-auth: hidden-key', $post->HTTPHEADER, true), 'header');
     check($post->SSL_VERIFYHOST === 2 && $post->SSL_VERIFYPEER && !$post->FOLLOWLOCATION, 'HTTP settings');
 
+    $survey->assessments = $survey->anonymized = 'I';
+    $survey->groupAssessments = $survey->groupAnonymous = 'Y';
+    $plugin->afterSurveyComplete();
+    $inherited = json_decode(array_pop($requests)->POSTFIELDS, true);
+    check(($inherited['assessment_score'] ?? null) === 5, 'inherited assessment on');
+    check($inherited['participant_email'] === null && !array_key_exists('token', $inherited['responses']),
+        'inherited anonymity');
+    $survey->groupAssessments = $survey->groupAnonymous = 'N';
+    $plugin->afterSurveyComplete();
+    $inherited = json_decode(array_pop($requests)->POSTFIELDS, true);
+    check(!array_key_exists('assessment_score', $inherited)
+        && $inherited['participant_email'] === 'demo@example.invalid', 'inherited settings off');
+    $survey->anonymized = 'N';
+
     // With no participant token the top-level email remains null.
     $row->attributes['token'] = '';
     $survey->assessments = 'N';
@@ -208,5 +229,29 @@ namespace {
         check(!$requests, 'invalid ranking');
     }
     check(!preg_match('/hidden-|demo@|test-token|override-key/', implode("\n", $plugin->logs)), 'log privacy');
+    // Synthetic response with two ranked choices and an empty multiple-choice field.
+    $status = 200;
+    $fields = [];
+    $row->attributes = [];
+    $survey->assessments = 'I';
+    $survey->groupAssessments = 'Y';
+    $plugin->settingsByScope[123456] = ['enabled'=>'1'];
+    field(7, 'L', 'Q001', '', '', 'A001');
+    field(9, 'S', 'Q002', '', '', 'Test mit Umlauten äöüß');
+    field(8, 'M', 'Q003', 'SQ001', '_S81', '');
+    field(8, 'M', 'Q003', 'SQ002', '_S82', 'Y');
+    if ($branch === '7') {
+        field(10, 'R', 'Q004', '', '', '["SQ002","SQ001"]');
+    }
+    field(10, 'R', 'Q004', 1, '_S101', 'SQ002', $branch === '6');
+    field(10, 'R', 'Q004', 2, '_S102', 'SQ001', $branch === '6');
+    $plugin->afterSurveyComplete();
+    check(count($requests) === 1, 'one completed survey, one delivery');
+    $test = json_decode(array_pop($requests)->POSTFIELDS, true, 512, JSON_THROW_ON_ERROR);
+    check($test['responses'] === [
+        'Q001'=>'A001', 'Q002'=>'Test mit Umlauten äöüß', 'Q003_SQ001'=>'',
+        'Q003_SQ002'=>'Y', 'Q004_1'=>'SQ002', 'Q004_2'=>'SQ001',
+    ], 'UTF-8, empty option and reversed ranking');
+    check($test['assessment_score'] === 11, '10 points plus one selected option');
     echo "OK PHP " . PHP_VERSION . " / LimeSurvey $branch\n";
 }

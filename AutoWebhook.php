@@ -379,7 +379,10 @@ class AutoWebhook extends PluginBase
             }
 
             $attributes = $row->attributes;
-            $anonymous = $survey->anonymized === 'Y';
+            // The raw value 'I' delegates to the survey group. Use the effective options.
+            $anonymous = method_exists($survey, 'getIsAnonymized')
+                ? $survey->getIsAnonymized()
+                : $survey->anonymized !== 'N';
             $payload = [
                 'event' => 'afterSurveyComplete',
                 'survey_id' => $surveyId,
@@ -390,7 +393,9 @@ class AutoWebhook extends PluginBase
                     : $this->fetchParticipantEmail($surveyId, trim((string) ($attributes['token'] ?? ''))),
             ];
 
-            $score = $includeAssessmentScore && $survey->assessments === 'Y';
+            $score = $includeAssessmentScore && (method_exists($survey, 'getIsAssessments')
+                ? $survey->getIsAssessments()
+                : $survey->assessments === 'Y');
             if (!$includeResponses && !$score) {
                 return $payload;
             }

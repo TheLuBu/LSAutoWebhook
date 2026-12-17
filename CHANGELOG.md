@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.1
+
+- Use effective survey settings for inherited assessment mode and anonymity. Anonymous submissions exclude participant lookups and token fields.
+- Test inherited options, UTF-8 text, empty choices, ranked items and the resulting assessment total.
+
 ## 2.0.0 (2026-12-17)
 
 AutoWebhook now supports the response formats of LimeSurvey 6 and 7. The plugin name and stored settings remain compatible with 1.x.

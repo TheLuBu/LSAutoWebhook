@@ -25,6 +25,7 @@ The envelope uses the same keys as 1.6. For saved responses, the plugin reads th
 
 - Question codes remain the keys. Subquestions use `CODE_SUBCODE`. If a code occurs twice, the second value uses the old `sidXgidXqid` key with the corresponding suffix.
 - In LimeSurvey 7, ordered ranking codes become `RANK_1`, `RANK_2`, etc. as in LimeSurvey 6. Unfilled positions are null. Malformed ranking data stops delivery and is logged without the answer values.
+- AutoWebhook uses the effective LimeSurvey settings for inherited assessment mode and anonymity. Review the survey group defaults before deploying this update.
 - Assessments use each stored field, including subquestions, multiple-choice weights and dual scales. Scores can differ from 1.6, which looked up only the bare question title. Review any workflow conditions based on scores. The calculation does not run other plugins' custom assessment hooks.
 - Anonymous responses never perform a participant lookup. The top-level email is null and any token column is omitted. For other surveys the full response can include metadata and tokens. Review what the receiver should store.
 - An absent saved response or a missing required field map stops delivery. Delivery errors are logged without automatic retries.
